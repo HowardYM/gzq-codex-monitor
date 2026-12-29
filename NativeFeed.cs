@@ -104,7 +104,7 @@ sealed class NativeFeed {
   var p=Process.Start(info);child=p;
   p.ErrorDataReceived+=delegate{};p.BeginErrorReadLine();
   if(closed){Stop();return;}
-  var init=Call("initialize",new{clientInfo=new{name="opc_quota",version="0.3.0"}});
+  var init=Call("initialize",new{clientInfo=new{name="gzq_codex_monitor",version="0.3.1"}});
   if(!String.Equals(Path.GetFullPath((string)init["codexHome"]).TrimEnd('\\'),Path.GetFullPath(sessionHome).TrimEnd('\\'),StringComparison.OrdinalIgnoreCase))throw new InvalidDataException();
   p.StandardInput.WriteLine("{\"method\":\"initialized\",\"params\":{}}");
  }

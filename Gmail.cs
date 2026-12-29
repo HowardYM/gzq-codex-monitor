@@ -41,7 +41,7 @@ static class Gmail {
   var cred=Read(out password);
   if(password==null)return "未授权";
   using(var client=new SmtpClient("smtp.gmail.com",587){EnableSsl=true,UseDefaultCredentials=false,Credentials=new NetworkCredential(cred.user,password),Timeout=15000})
-  using(var msg=new MailMessage(cred.user,cred.comment,"【OPC工作台】"+title,body){SubjectEncoding=Encoding.UTF8,BodyEncoding=Encoding.UTF8}){
+  using(var msg=new MailMessage(cred.user,cred.comment,"【GZQ Codex 额度监控】"+title,body){SubjectEncoding=Encoding.UTF8,BodyEncoding=Encoding.UTF8}){
    client.Send(msg);
   }
   return "OK";
@@ -51,7 +51,7 @@ static class Gmail {
  }
  static string DefaultAddress(){try{return System.IO.File.ReadAllText(System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"OPC-QUOTA-001","recipient.txt")).Trim();}catch{return "";}}
  public static bool Setup(Form owner){
-  using(var f=new Form{Text="Gmail 提醒设置",StartPosition=FormStartPosition.CenterScreen,FormBorderStyle=FormBorderStyle.FixedDialog,MaximizeBox=false,MinimizeBox=false,ShowInTaskbar=false,TopMost=true,ClientSize=new Size(415,230)}){
+  using(var f=new Form{Text="GZQ Codex 额度监控 · Gmail",StartPosition=FormStartPosition.CenterScreen,FormBorderStyle=FormBorderStyle.FixedDialog,MaximizeBox=false,MinimizeBox=false,ShowInTaskbar=false,TopMost=true,ClientSize=new Size(415,230)}){
    var boxes=new TextBox[3];
    string ignored;var old=Read(out ignored);ignored=null;
    for(int i=0;i<3;i++){

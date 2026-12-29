@@ -10,7 +10,7 @@ class Verify {
  static void Main(string[] args){try{Run(args);}catch(Exception e){for(;e!=null;e=e.InnerException){Console.WriteLine(e.GetType().Name+" "+e.HResult);try{Console.WriteLine(e.Message);}catch{}}Environment.ExitCode=1;}} static void Run(string[] args){
   if(args.Length>0){
    var stamp=Clock.Now;
-   Console.WriteLine(DesktopAlert.Show("OPC 工作台 · Windows 通知测试","这是一条测试通知，当前额度状态未变。","opcTest",stamp+300));
+   Console.WriteLine(DesktopAlert.Show("Windows 通知测试","这是一条测试通知，当前额度状态未变。","opcTest",stamp+300));
    Thread.Sleep(6000);
    Console.WriteLine("Windows BalloonTipShown="+DesktopAlert.Seen("opcTest"));return;
   }

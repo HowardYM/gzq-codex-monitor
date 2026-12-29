@@ -1,11 +1,13 @@
-# OPC Quota
+# GZQ Codex 额度监控
+
+v0.3.1 · 工程目录 GZQ-Codex-Monitor。沿用旧版配置目录、提醒记录和凭据条目，避免重复授权。
 
 Windows 11 桌面 Codex 额度悬浮窗，显示 5 小时与每周剩余比例、重置时间、倒计时和最近同步时间。支持 Windows 通知和可选 Gmail 提醒。
 
 ## 启动
 
 1. 使用 Windows 11 x64 和已登录的 Microsoft Store 版 Codex 桌面客户端。首次使用时先打开客户端，保持它运行。
-2. 从 [Releases](https://github.com/HowardYM/opc-quota/releases/latest) 下载 OPC-Quota.exe，保存到固定目录后双击。也可下载包含本文档的便携 ZIP。程序未做代码签名。
+2. 从 [Releases](https://github.com/HowardYM/gzq-codex-monitor/releases/latest) 下载 GZQ-Codex-Monitor.exe，保存到固定目录后双击。也可下载包含本文档的便携 ZIP。程序未做代码签名。
 3. 左键拖动，右键可立即刷新、校准、置顶、锁定、设置透明度、开机自启、配置通知或退出。升级前先从右键菜单退出旧版。
 
 ## 同步与提醒
@@ -27,9 +29,9 @@ Windows 11 桌面 Codex 额度悬浮窗，显示 5 小时与每周剩余比例�
 在项目根目录使用 PowerShell 和系统 .NET Framework 4.x 编译器。
 
 ```powershell
-.\build.ps1 -Output .\OPC-Quota-local.exe
+.\build.ps1 -Output .\GZQ-Codex-Monitor-local.exe
 .\verify.ps1
-Get-FileHash .\OPC-Quota.exe -Algorithm SHA256
+Get-FileHash .\GZQ-Codex-Monitor.exe -Algorithm SHA256
 ```
 
 不带参数的测试使用模拟时间，不发送邮件。下载的二进制文件可与发行页 SHA256SUMS.txt 核对。

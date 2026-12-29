@@ -14,14 +14,14 @@ static class DesktopAlert {
     using(var timer=new System.Windows.Forms.Timer{Interval=15000})
     using(var context=new ApplicationContext()){
      icon.Icon=SystemIcons.Information;
-     icon.Text="OPC 工作台 · Codex 额度";
+     icon.Text="GZQ Codex 额度监控";
      icon.BalloonTipShown+=delegate{seen=tag;result="OK";ready.Set();};
      icon.BalloonTipClosed+=delegate{context.ExitThread();};
      icon.BalloonTipClicked+=delegate{context.ExitThread();};
      timer.Tick+=delegate{context.ExitThread();};
      icon.Visible=true;
      timer.Start();
-     icon.ShowBalloonTip(10000,title,body.Replace("\n","  "),ToolTipIcon.Info);
+     icon.ShowBalloonTip(10000,icon.Text+" · "+title,body.Replace("\n","  "),ToolTipIcon.Info);
      Application.Run(context);
      icon.Visible=false;
     }

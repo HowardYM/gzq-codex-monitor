@@ -45,7 +45,7 @@ public class History {
    if(c.end<=now)continue;
    string name=c==five?"5 小时":"每周",id=c==five?"5":"7";
    Action<string,string,long,long> add=(kind,what,period,expiry)=>{
-    string title="Codex "+name+"额度"+what;
+    string title=name+"额度"+what;
     string body=name+"额度："+what+"\n5 小时剩余："+Left(five,now)+"\n每周剩余："+Left(week,now)+"\n本周期重置时间："+Date(c.end);
     if(kind=="reset" && five.end>now && week.end>now && five.used<100 && week.used<100)body+="\n可以继续安排工作。";
     items.Add(new Notice{key=id+kind+period,tag=id+kind,title=title,body=body,expiry=expiry});

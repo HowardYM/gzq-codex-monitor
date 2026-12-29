@@ -12,6 +12,10 @@ using System.Runtime.InteropServices;
 using System.Globalization;
 using D=System.Collections.Generic.Dictionary<string,object>;
 
+[assembly: System.Reflection.AssemblyTitle("GZQ Codex 额度监控")]
+[assembly: System.Reflection.AssemblyProduct("GZQ Codex 额度监控")]
+[assembly: System.Reflection.AssemblyVersion("0.3.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("0.3.1.0")]
 public class WindowData {
  public double? used_percent;
  public long? resets_at;
@@ -136,7 +140,7 @@ class Widget:Form {
  [DllImport("user32.dll")]static extern int TrackPopupMenuEx(IntPtr menu,uint flags,int x,int y,IntPtr owner,IntPtr param);
  [DllImport("user32.dll")]static extern bool DestroyMenu(IntPtr menu);
  static readonly string file=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"OPC-QUOTA-001","settings.json");
- static readonly string startup=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup),"OPC-QUOTA-001.lnk");
+ static readonly string startup=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup),"GZQ Codex 额度监控.lnk");
  readonly JavaScriptSerializer json=new JavaScriptSerializer();
  Settings cfg=new Settings();
  NativeFeed feed=new NativeFeed();
@@ -163,7 +167,7 @@ class Widget:Form {
  }
  void ResizeForDpi(){
   scale=GetDpiForWindow(Handle)/96f;
-  Size=new Size((int)(224*scale),(int)(108*scale));
+  Size=new Size((int)(224*scale),(int)(128*scale));
   int d=(int)(26*scale);
   using(var p=new GraphicsPath()){
    p.AddArc(0,0,d,d,180,90);p.AddArc(Width-d,0,d,d,270,90);p.AddArc(Width-d,Height-d,d,d,0,90);p.AddArc(0,Height-d,d,d,90,90);p.CloseFigure();
@@ -176,7 +180,7 @@ class Widget:Form {
  }
  public Widget(){
   try{cfg=json.Deserialize<Settings>(File.ReadAllText(file))??new Settings();}catch(Exception){}
-  Text="OPC Quota";FormBorderStyle=FormBorderStyle.None;ShowInTaskbar=false;DoubleBuffered=true;
+  Text="GZQ Codex 额度监控";FormBorderStyle=FormBorderStyle.None;ShowInTaskbar=false;DoubleBuffered=true;
   StartPosition=FormStartPosition.Manual;AutoScaleMode=AutoScaleMode.None;
   BackColor=Color.FromArgb(5,28,49);Opacity=Math.Max(60,Math.Min(cfg.Alpha,100))/100.0;
   var a=Screen.PrimaryScreen.WorkingArea;
@@ -218,6 +222,7 @@ class Widget:Form {
  void MenuAtCursor(){
   var menu=CreatePopupMenu();
   Action<int,string,bool> add=(id,name,on)=>AppendMenu(menu,on?8u:0u,(IntPtr)id,name);
+  AppendMenu(menu,1,IntPtr.Zero,"GZQ Codex 额度监控  v0.3.1");
   add(1,"窗口置顶",cfg.Pin);add(2,"锁定位置",cfg.Locked);add(3,"登录时启动",File.Exists(startup));
   var sub=CreatePopupMenu();
   foreach(int i in new[]{65,75,85,92,96,100})AppendMenu(sub,cfg.Alpha==i?8u:0u,(IntPtr)i,i+"%");
@@ -260,7 +265,7 @@ class Widget:Form {
   Save();Invalidate();
  }
  void Calibrate(){
-  using(var f=new Form{Text="校准剩余额度",FormBorderStyle=FormBorderStyle.FixedDialog,StartPosition=FormStartPosition.CenterScreen,ShowInTaskbar=false,MaximizeBox=false,MinimizeBox=false,ClientSize=new Size(344,164),TopMost=true}){
+  using(var f=new Form{Text="GZQ Codex 额度监控 · 校准",FormBorderStyle=FormBorderStyle.FixedDialog,StartPosition=FormStartPosition.CenterScreen,ShowInTaskbar=false,MaximizeBox=false,MinimizeBox=false,ClientSize=new Size(344,164),TopMost=true}){
    var input=new TextBox[2];var reset=new TextBox[2];
    f.Controls.Add(new Label{Text="剩余 (%)                 本地重置时间  yyyy-MM-dd HH:mm",Left=10,Top=12,Width=330});
    for(int i=0;i<2;i++){
@@ -299,6 +304,8 @@ class Widget:Form {
  protected override void OnPaint(PaintEventArgs e){
   var g=e.Graphics;g.SmoothingMode=SmoothingMode.AntiAlias;g.TextRenderingHint=System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
   using(var bg=new LinearGradientBrush(ClientRectangle,Color.FromArgb(11,44,72),Color.FromArgb(4,23,43),65f))g.FillRectangle(bg,ClientRectangle);
+  LabelAt(g,"GZQ Codex 额度监控",12,13,11,gold,false,true);
+  g.TranslateTransform(0,20*scale);
   long now=Clock.Now;var raw=feed.confirmed;var s=feed.Live(now);var m=NativeFeed.Current(cfg.Manual,now);
   var a=Current(m!=null&&m.primary!=null?m.primary:s==null?null:s.primary,now);
   var b=Current(m!=null&&m.secondary!=null?m.secondary:s==null?null:s.secondary,now);
