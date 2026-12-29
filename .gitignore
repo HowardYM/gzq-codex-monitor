@@ -1,0 +1,13 @@
+# Only release sources and instructions belong in this repository.
+/*
+!/.gitignore
+!/README.md
+!/Quota.cs
+!/NativeFeed.cs
+!/Alerts.cs
+!/Gmail.cs
+!/Toast.cs
+!/Verify.cs
+!/refs.ps1
+!/build.ps1
+!/verify.ps1
